@@ -26,9 +26,10 @@ are dead or geo-restricted, so expect failures. The app does not include or scra
 
 ## Install and run
 
-bash
+```bash
 npm install
 npm run dev
+```
 
 Open <http://127.0.0.1:5173>. The API listens on `http://127.0.0.1:3001`, and Vite proxies `/api` to it.
 
