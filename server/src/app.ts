@@ -1,6 +1,7 @@
 import Fastify, { type FastifyInstance } from "fastify";
 import type { Db } from "./db.js";
 import { registerLibraryRoutes } from "./routes/library.js";
+import { registerPlaylistRoutes } from "./routes/playlists.js";
 
 export function buildApp(db: Db): FastifyInstance {
   const app = Fastify({
@@ -15,6 +16,7 @@ export function buildApp(db: Db): FastifyInstance {
 
   app.get("/api/health", () => ({ status: "ok" }));
   registerLibraryRoutes(app, db);
+  registerPlaylistRoutes(app, db);
 
   return app;
 }

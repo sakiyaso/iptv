@@ -11,8 +11,10 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fastify/multipart": "^10.1.10",
     "better-sqlite3": "^13.2.0",
-    "fastify": "^5.12.10"
+    "fastify": "^5.12.10",
+    "undici": "^8.14.1"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^9.6.0",

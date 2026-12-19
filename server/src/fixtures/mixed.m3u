@@ -1,0 +1,9 @@
+#EXTM3U
+#EXTINF:-1 group-title="Radio NL",Radio One
+https://example.com/radio/one.mp3
+#EXTINF:-1 group-title="News",News One
+https://example.com/live/news.m3u8
+#EXTINF:-1 radio="true",Jazz FM
+https://example.com/radio/jazz.aac
+#EXTINF:-1 group-title="Sport",Sport Two
+https://example.com/live/sport.m3u8
