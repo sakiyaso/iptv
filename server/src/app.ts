@@ -3,6 +3,7 @@ import type { Db } from "./db.js";
 import { RadioBrowserClient } from "./radio-browser.js";
 import { registerLibraryRoutes } from "./routes/library.js";
 import { registerPlaylistRoutes } from "./routes/playlists.js";
+import { registerProxyRoutes } from "./routes/proxy.js";
 import { registerRadioRoutes } from "./routes/radio.js";
 
 export interface AppOptions {
@@ -24,6 +25,7 @@ export function buildApp(db: Db, options: AppOptions = {}): FastifyInstance {
   registerLibraryRoutes(app, db);
   registerPlaylistRoutes(app, db);
   registerRadioRoutes(app, options.radioClient ?? new RadioBrowserClient());
+  registerProxyRoutes(app);
 
   return app;
 }
