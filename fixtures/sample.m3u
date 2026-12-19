@@ -1,0 +1,3 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="local.test.tone" group-title="Radio",Local test tone
+http://127.0.0.1:5173/api/test-stream/silence.wav
