@@ -1,9 +1,15 @@
 import Fastify, { type FastifyInstance } from "fastify";
 import type { Db } from "./db.js";
+import { RadioBrowserClient } from "./radio-browser.js";
 import { registerLibraryRoutes } from "./routes/library.js";
 import { registerPlaylistRoutes } from "./routes/playlists.js";
+import { registerRadioRoutes } from "./routes/radio.js";
 
-export function buildApp(db: Db): FastifyInstance {
+export interface AppOptions {
+  radioClient?: RadioBrowserClient;
+}
+
+export function buildApp(db: Db, options: AppOptions = {}): FastifyInstance {
   const app = Fastify({
     logger: false,
     bodyLimit: 1024 * 1024,
@@ -17,6 +23,7 @@ export function buildApp(db: Db): FastifyInstance {
   app.get("/api/health", () => ({ status: "ok" }));
   registerLibraryRoutes(app, db);
   registerPlaylistRoutes(app, db);
+  registerRadioRoutes(app, options.radioClient ?? new RadioBrowserClient());
 
   return app;
 }
