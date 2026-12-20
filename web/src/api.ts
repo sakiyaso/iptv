@@ -26,6 +26,18 @@ export interface RadioSearchParams {
   tag: string;
 }
 
+export interface CatalogEntry extends MediaItem {
+  category: string;
+  country: string;
+  quality: string | null;
+}
+
+export interface CatalogSearchParams {
+  q: string;
+  category: string;
+  country: string;
+}
+
 export interface ChannelEntry extends MediaItem {
   groupTitle: string | null;
   playlistId: number;
@@ -117,6 +129,21 @@ export async function searchRadio(params: RadioSearchParams): Promise<RadioStati
     query.set("tag", params.tag);
   }
   const body = await getJson<{ items: RadioStation[] }>(`/api/radio/search?${query.toString()}`);
+  return body.items;
+}
+
+export async function searchCatalog(params: CatalogSearchParams): Promise<CatalogEntry[]> {
+  const query = new URLSearchParams();
+  if (params.q !== "") {
+    query.set("q", params.q);
+  }
+  if (params.category !== "") {
+    query.set("category", params.category);
+  }
+  if (params.country !== "") {
+    query.set("country", params.country);
+  }
+  const body = await getJson<{ items: CatalogEntry[] }>(`/api/catalog/search?${query.toString()}`);
   return body.items;
 }
 

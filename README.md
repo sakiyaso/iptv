@@ -8,6 +8,9 @@ A personal, local-only app for internet radio and (later) live TV. It runs on
 - Searches radio stations through the [Radio Browser](https://www.radio-browser.info/) API.
   Only stations that Radio Browser marks as working are shown.
 - Imports M3U playlists from a URL or a local file. Entries are sorted into TV and radio sections.
+- Searches movie and live stream entries in the public [iptv-org](https://iptv-org.github.io/api)
+  catalog by title, category and two-letter country code. The app downloads the catalog once per
+  hour. Only open, non-adult streams that need no custom headers are shown.
 - Lists channels and stations from imported playlists, with text search and filters.
 - Favourites and history, stored in a local SQLite database. History keeps the newest 500 plays.
 - A persistent player bar that keeps playing while you navigate. HLS (`.m3u8`) uses hls.js.

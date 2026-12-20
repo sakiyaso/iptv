@@ -2,15 +2,17 @@ import { useState } from "react";
 import { PlayerBar } from "./player/PlayerBar";
 import { PlayerProvider } from "./player/PlayerProvider";
 import { FavouritesView, HistoryView } from "./views/LibraryViews";
+import { MovieSearch } from "./views/MovieSearch";
 import { PlaylistsView } from "./views/PlaylistsView";
 import { RadioSearch } from "./views/RadioSearch";
 import { useFavourites } from "./useFavourites";
 import { BUTTON_PRIMARY, BUTTON_SECONDARY, ERROR_CLASS } from "./ui";
 
-type View = "radio" | "playlists" | "favourites" | "history";
+type View = "radio" | "movies" | "playlists" | "favourites" | "history";
 
 const VIEWS: readonly { id: View; label: string }[] = [
   { id: "radio", label: "Radio" },
+  { id: "movies", label: "Movies & streams" },
   { id: "playlists", label: "Playlists & TV" },
   { id: "favourites", label: "Favourites" },
   { id: "history", label: "History" },
@@ -47,6 +49,7 @@ export function App() {
             </p>
           )}
           {view === "radio" && <RadioSearch favourites={favourites} />}
+          {view === "movies" && <MovieSearch favourites={favourites} />}
           {view === "playlists" && <PlaylistsView favourites={favourites} />}
           {view === "favourites" && <FavouritesView favourites={favourites} />}
           {view === "history" && <HistoryView favourites={favourites} />}
