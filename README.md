@@ -1,4 +1,4 @@
-# Local IPTV
+# LuxTune
 
 A personal, local-only app for internet radio and (later) live TV. It runs on
 `127.0.0.1` only, has one user, and has no accounts or authentication.
