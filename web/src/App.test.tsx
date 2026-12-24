@@ -9,6 +9,6 @@ describe("App", () => {
 
   it("renders the app title", () => {
     render(<App />);
-    expect(screen.getByRole("heading", { name: "LuxTune" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Local IPTV" })).toBeTruthy();
   });
 });

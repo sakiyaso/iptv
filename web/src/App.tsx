@@ -26,7 +26,7 @@ export function App() {
     <PlayerProvider>
       <div className="min-h-screen bg-zinc-950 text-zinc-100">
         <header className="border-b border-zinc-800 px-6 py-4">
-          <h1 className="text-2xl font-semibold">LuxTune</h1>
+          <h1 className="text-2xl font-semibold">Local IPTV</h1>
           <nav aria-label="Sections" className="mt-4 flex flex-wrap gap-2">
             {VIEWS.map((item) => (
               <button
